@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Marksheet</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#dbeafe,#e9d5ff);
+    padding: 25px 10px;
+}
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #0002;
+}
+h1 { text-align:center; color:#253b80; }
+.student {
+    background:#f1f5f9;
+    padding:15px;
+    border-radius:10px;
+    line-height:2;
+}
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+th,td {
+    padding:12px 7px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+th { background:#253b80; color:white; }
+tr:nth-child(even) { background:#f1f5f9; }
+.summary {
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+.card {
+    flex:1;
+    min-width:120px;
+    background:#eff6ff;
+    padding:15px;
+    text-align:center;
+    border-radius:12px;
+}
+.card h2 { color:#253b80; }
+.result {
+    background:#dcfce7;
+    color:green;
+    padding:15px;
+    text-align:center;
+    margin-top:20px;
+    border-radius:10px;
+    font-weight:bold;
+}
+@media(max-width:600px) {
+    .container { overflow-x:auto; }
+    table { min-width:850px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>STUDENT MARKSHEET</h1>
+
+<div class="student">
+<b>Name:</b> Kaushal Tamnar<br>
+<b>Department:</b> Computer Science & Engineering<br>
+<b>Semester:</b> 7
+</div>
+
+<h3>Subject Wise Marks</h3>
+
+<table>
+<tr>
+<th>Subject</th>
+<th>Internal /20</th>
+<th>External /80</th>
+<th>Total /100</th>
+<th>Term Work /25</th>
+<th>Oral</th>
+<th>Practical</th>
+</tr>
+
+<tbody id="marksTable"></tbody>
+</table>
+
+<h3>Project 2B</h3>
+
+<table>
+<tr>
+<th>Project</th>
+<th>Marks</th>
+</tr>
+<tr>
+<td>Major Project 2B</td>
+<td>48 / 50</td>
+</tr>
+</table>
+
+<div class="summary">
+<div class="card">
+<p>SGPA</p>
+<h2>9.20</h2>
+</div>
+
+<div class="card">
+<p>Total Marks</p>
+<h2 id="total">0</h2>
+</div>
+
+<div class="card">
+<p>Percentage</p>
+<h2 id="percentage">0%</h2>
+</div>
+</div>
+
+<div class="result" id="finalResult">
+OVERALL RESULT: PENDING
+</div>
+
+</div>
+
+<script>
+const subjects = [
+["NLP",18,65,22,null,null],
+["Blockchain",19,70,23,null,null],
+["Machine Learning",20,72,24,23,24],
+["Big Data Analytics",19,68,22,24,23],
+["Cyber Security Laws",18,70,null,null,null]
+];
+
+let total = 48;
+let maximum = 50;
+let html = "";
+
+subjects.forEach(s => {
+    let subjectTotal = s[1] + s[2];
+
+    total += subjectTotal;
+    maximum += 100;
+
+    html += `
+    <tr>
+    <td>${s[0]}</td>
+    <td>${s[1]}</td>
+    <td>${s[2]}</td>
+    <td><b>${subjectTotal}/100</b></td>
+    <td>${s[3] ?? "--"}</td>
+    <td>${s[4] ?? "--"}</td>
+    <td>${s[5] ?? "--"}</td>
+    </tr>`;
+});
+
+document.getElementById("marksTable").innerHTML = html;
+
+let percentage = (total / maximum) * 100;
+
+document.getElementById("total").innerText =
+total + " / " + maximum;
+
+document.getElementById("percentage").innerText =
+percentage.toFixed(2) + "%";
+
+document.getElementById("finalResult").innerText =
+"OVERALL RESULT: PASS";
+
+</script>
+</body>
+</html>
